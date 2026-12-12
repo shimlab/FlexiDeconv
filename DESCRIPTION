@@ -24,10 +24,13 @@ Imports:
     ggplot2,
     gridExtra,
     Matrix,
+    methods,
     pheatmap,
+    Rcpp,
     STdeconvolve,
     scatterpie
 Depends: R (>= 4.3.0)
+LinkingTo: Rcpp
 Suggests:
     knitr,
     rmarkdown
