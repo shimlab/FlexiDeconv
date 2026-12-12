@@ -3,7 +3,8 @@ Title: Flexible Cell Type Deconvolution Method for Spatial Transcriptomics
 Version: 0.1.0
 Authors@R: c(
   person("Yichen", "Jiang", email = "yichenjiang0626@gmail.com", role = c("aut","cre")),
-  person("Heejung", "Shim", email = "heejung.shim@unimelb.edu.au", role = "aut")
+  person("Heejung", "Shim", email = "heejung.shim@unimelb.edu.au", role = "aut"),
+  person("Ashton", "Lu", email = "ashton.lu@student.unimelb.edu.au", role = "aut")
  )
 Description: FlexiDeconv is a semi supervised cell type deconvolution
     method that infers cell type proportions across pixels by flexibly
@@ -24,10 +25,13 @@ Imports:
     ggplot2,
     gridExtra,
     Matrix,
+    methods,
     pheatmap,
+    Rcpp,
     STdeconvolve,
     scatterpie
 Depends: R (>= 4.3.0)
+LinkingTo: Rcpp
 Suggests:
     knitr,
     rmarkdown
