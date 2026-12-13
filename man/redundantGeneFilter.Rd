@@ -21,7 +21,7 @@ For given spatial data and scRNAseq data, remove genes that have
 \examples{
 
 data(scRNAseq_to_reference)
-common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 redundant_removal <- redundantGeneFilter(common_geneset$spatial, common_geneset$scRNAseq)
 
 }

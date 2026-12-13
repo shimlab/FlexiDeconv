@@ -47,7 +47,7 @@ appendPlaceholder <- function(reference, numPlaceholder = 1) {
 #' @examples
 #'
 #' data(scRNAseq_to_reference)
-#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 #'
 #' @export
 
@@ -75,7 +75,7 @@ commonGeneFilter <- function(spatial, scRNAseq) {
 #' @examples
 #'
 #' data(scRNAseq_to_reference)
-#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 #' redundant_removal <- redundantGeneFilter(common_geneset$spatial, common_geneset$scRNAseq)
 #'
 #' @export
@@ -104,13 +104,19 @@ redundantGeneFilter <- function(spatial, scRNAseq) {
 #' 2) cells with rank x (default: 2) having at least y (default: 5) count.
 #'
 #' @param scRNAseq matrix representing scRNAseq data with dimension cell x gene
+#' @param celltypes named vector representing cell type annotation for every cell
+#' @param lowerThresholdRank rank x used in outlier rule 2 (default: 2)
+#' @param lowerThresholdCount count y used in outlier rule 2 (default: 3)
+#' @param plot whether to plot the total gene count of the remaining cells
+#' (default: TRUE)
+#' @param plot_density number of cell types shown in each plot (default: 5)
 #'
 #' @return scRNAseq data after removing outlier cells
 #'
 #' @examples
 #'
 #' data(scRNAseq_to_reference)
-#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 #'
 #' @export
 
@@ -148,7 +154,7 @@ outlierCellRemoval <- function(scRNAseq, celltypes, lowerThresholdRank = 2,
     cells_satisfy = intersect(within_upper, within_lower)
     cells_left = c(cells_left, cells_satisfy)
 
-    #if (plot == F) {next}
+    if (!plot) {next}
     celltype_forplot = c(celltype_forplot, rep(celltype, length(cells_satisfy)))
     totalGeneCount_forplot = c(totalGeneCount_forplot, totalGeneCount[cells_satisfy])
     if ((total_celltype_covered == length(unique(celltypes))) ||
@@ -156,13 +162,13 @@ outlierCellRemoval <- function(scRNAseq, celltypes, lowerThresholdRank = 2,
       df = data.frame(cell_type = celltype_forplot,
                       gene_count = totalGeneCount_forplot)
 
-      p = ggplot(df, aes(x = cell_type, y = gene_count, fill = cell_type, color = cell_type)) +
-        stat_halfeye(adjust = 0.7, width = 0.6, justification = -0.2, .width = 0) +
-        geom_jitter(width = 0.12, alpha = 0.5, size = 1) +
-        scale_fill_manual(values = colors[1:curr_celltype_covered]) +
-        scale_color_manual(values = colors[1:curr_celltype_covered]) +
-        theme_minimal() +
-        labs(x = NULL, y = "Total gene count")
+      p = ggplot2::ggplot(df, ggplot2::aes(x = cell_type, y = gene_count, fill = cell_type, color = cell_type)) +
+        ggdist::stat_halfeye(adjust = 0.7, width = 0.6, justification = -0.2, .width = 0) +
+        ggplot2::geom_jitter(width = 0.12, alpha = 0.5, size = 1) +
+        ggplot2::scale_fill_manual(values = colors[1:curr_celltype_covered]) +
+        ggplot2::scale_color_manual(values = colors[1:curr_celltype_covered]) +
+        ggplot2::theme_minimal() +
+        ggplot2::labs(x = NULL, y = "Total gene count")
       plot(p)
 
       total_celltype_covered = total_celltype_covered + 1
@@ -198,7 +204,7 @@ outlierCellRemoval <- function(scRNAseq, celltypes, lowerThresholdRank = 2,
 #' @examples
 #'
 #' data(scRNAseq_to_reference)
-#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+#' common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 #' redundant_removal <- redundantGeneFilter(common_geneset$spatial, common_geneset$scRNAseq)
 #'
 #' @export
