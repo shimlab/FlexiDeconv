@@ -28,6 +28,17 @@ Note that the R version must be \>= 4.3.0
 
 Installation should be completed within a few minutes.
 
+## Install a specific version
+
+Each release has a tag, for example `v1.1.0`. To install that version, put the tag after `@`:
+
+``` r
+require(remotes)
+remotes::install_github('shimlab/FlexiDeconv@v1.1.0')
+```
+
+All versions and their changes are listed on the [Releases](https://github.com/shimlab/FlexiDeconv/releases) page.
+
 ## Vignette
 
 If you wish to view the vignette, please follow the following step.
