@@ -1,6 +1,6 @@
 Package: FlexiDeconv
 Title: Flexible Cell Type Deconvolution Method for Spatial Transcriptomics
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
   person("Yichen", "Jiang", email = "yichenjiang0626@gmail.com", role = c("aut","cre")),
   person("Heejung", "Shim", email = "heejung.shim@unimelb.edu.au", role = "aut"),
