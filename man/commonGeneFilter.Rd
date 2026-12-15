@@ -20,6 +20,6 @@ For provided spatial data and scRNA-seq data, find intersecting gene set
 \examples{
 
 data(scRNAseq_to_reference)
-common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 
 }

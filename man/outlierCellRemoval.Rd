@@ -15,6 +15,17 @@ outlierCellRemoval(
 }
 \arguments{
 \item{scRNAseq}{matrix representing scRNAseq data with dimension cell x gene}
+
+\item{celltypes}{named vector representing cell type annotation for every cell}
+
+\item{lowerThresholdRank}{rank x used in outlier rule 2 (default: 2)}
+
+\item{lowerThresholdCount}{count y used in outlier rule 2 (default: 3)}
+
+\item{plot}{whether to plot the total gene count of the remaining cells
+(default: TRUE)}
+
+\item{plot_density}{number of cell types shown in each plot (default: 5)}
 }
 \value{
 scRNAseq data after removing outlier cells
@@ -31,6 +42,6 @@ cells within the current cell type.
 \examples{
 
 data(scRNAseq_to_reference)
-common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseq)
+common_geneset <- commonGeneFilter(scRNAseq_to_reference$spatial, scRNAseq_to_reference$scRNAseqCount)
 
 }
