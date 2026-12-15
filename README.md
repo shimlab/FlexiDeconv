@@ -1,6 +1,6 @@
-# FlexiDeconv: flexible cell type deconvolution of the Spatial Transcriptomics
+# FlexiDeconv: flexible cell type deconvolution for spatial transcriptomics data
 
-FlexiDeconv is a semi-supervised cell type deconvolution method of the Spatial Transcriptomics that infers cell type proportions across pixels by flexibly leveraging the reference, which consists of cell type gene expression profiles typically derived from scRNA-seq data. The advantage of FlexiDeconv lies within the usage of reference as prior information, while actively estimating cell type gene expression profiles from the spatial data. FlexiDeconv allows users to assign weights to the provided cell type gene expression profiles, reflecting the extent to which reference contributes to estimating gene expression relative to the ST data.
+FlexiDeconv is a semi-supervised cell type deconvolution method for spatial transcriptomics data that infers cell type proportions across pixels by flexibly leveraging the reference, which consists of cell type gene expression profiles typically derived from scRNA-seq data. The advantage of FlexiDeconv lies within the usage of reference as prior information, while actively estimating cell type gene expression profiles from the spatial data. FlexiDeconv allows users to assign weights to the provided cell type gene expression profiles, reflecting the extent to which reference contributes to estimating gene expression relative to the ST data.
 
 This package implements FlexiDeconv, please report any bugs to [issues](https://github.com/shimlab/FlexiDeconv/issues).
 
@@ -24,7 +24,7 @@ require(remotes)
 remotes::install_github('shimlab/FlexiDeconv')
 ```
 
-Note that the R version must be \>= 4.3.0
+Note that the R version must be \>= 4.3.0. Additionally FlexiDeconv contains C++ code, so a C++ compiler will be needed to install the package.
 
 Installation should be completed within a few minutes.
 
